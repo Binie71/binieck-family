@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a7bff"/>
+      <stop offset="1" stop-color="#1433a0"/>
+    </linearGradient>
+    <linearGradient id="bk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="256" cy="452" rx="150" ry="16" fill="#0d2470" opacity=".35"/>
+  <path d="M146 236 C146 112 366 112 366 236" fill="none" stroke="#b9cdff" stroke-width="30" stroke-linecap="round"/>
+  <path d="M116 270 H396 L370 416 Q365 444 337 444 H175 Q147 444 142 416 Z" fill="url(#bk)"/>
+  <path d="M150 300 L160 410 M362 300 L352 410" stroke="#bccdf7" stroke-width="10" stroke-linecap="round"/>
+  <rect x="92" y="222" width="328" height="52" rx="26" fill="#fff"/>
+  <path d="M110 248 H402" stroke="#c9d8ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 22"/>
+  <path fill="#1f45c9" fill-rule="evenodd" d="M200 290 H274 C308 290 328 306 328 333 C328 350 318 362 303 367 C324 372 337 388 337 407 C337 420 318 430 284 430 H200 Z M234 316 V352 H266 C282 352 292 345 292 334 C292 323 282 316 266 316 Z M234 376 V404 H272 C291 404 301 398 301 390 C301 382 291 376 272 376 Z"/>
+</svg>

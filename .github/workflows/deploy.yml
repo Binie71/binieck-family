@@ -1,0 +1,17 @@
+# Veröffentlicht die App automatisch auf Firebase, sobald etwas auf "main" landet.
+name: Veröffentlichen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: einkaufsliste-b33f9
+          channelId: live

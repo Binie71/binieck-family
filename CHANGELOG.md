@@ -1,5 +1,12 @@
 # Versionen – Binieck Family
 
+## 1.15.0 – 22.12.2026
+- Schnellerer Start: App-Dateien und Firebase-Bausteine kommen aus dem Handyspeicher statt jedes Mal aus dem Netz
+- Schrift liegt jetzt in der App (kein Warten auf Google Fonts)
+- Ungenutzte Foto-KI und reCAPTCHA-Prüfung entfernt – spart beim Start mehrere hundert KB und eine Prüfung
+- Anmeldung wird vom Gerät gelesen statt bei jedem Start neu beim Server angefragt
+- Beim Zurückkehren in die App wird kurz nach Updates gesucht
+
 ## 1.14.0 – 20.12.2026
 - Neuer Reiter „Waffeln“ mit 10 Rezepten für das Gastroback-Waffeleisen (mit passendem Programm): süß – Klassisch, Schoko, Belgisch, Joghurt-„Buttermilch“, Bananen-Hafer, Apfel-Zimt; deftig – Käse-Schinken, Kartoffel-Rösti, Zucchini-Käse, Pizza
 

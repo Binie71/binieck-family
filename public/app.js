@@ -58,35 +58,24 @@ const lsSet=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}c
 function normItem(x){return{id:x.id,list:String(x.list||''),text:String(x.text||''),icon:PM[x.icon]?x.icon:'',qty:String(x.qty??''),unit:UNITS.includes(x.unit)?x.unit:'Stk',done:!!x.done,photos:Array.isArray(x.photos)?x.photos.map(String).filter(safeUrl):[],created:+x.created||0}}
 function normList(x){return{id:x.id,name:String(x.name||'Liste'),created:+x.created||0}}
 
-// Reihenfolge: gutes Bildlesen zuerst; ist ein Modell überlastet oder weg, wird das nächste versucht
-const AI_MODELS=['gemini-4-hydrogen','gemini-3.8-flash','gemini-3-flash-preview','gemini-3.5-flash-lite'];
 async function firebaseApi(){
   if(window.__mockApi)return window.__mockApi;
-  const cmod=await import('./firebase-config.js'),cfg=cmod.firebaseConfig,acKey=cmod.appCheckSiteKey||'';
+  const cfg=(await import('./firebase-config.js')).firebaseConfig;
   if(!cfg||!cfg.apiKey||/^HIER/.test(cfg.apiKey))throw new Error('config');
   let B='https://www.gstatic.com/firebasejs/12.14.0/',mods;
   try{mods=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-firestore.js'),import(B+'firebase-auth.js')])}
   catch(e){B='https://www.gstatic.com/firebasejs/10.14.1/';mods=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-firestore.js'),import(B+'firebase-auth.js')])}
   const [{initializeApp},fs,au]=mods;
   const app=initializeApp(cfg);
-  // App Check (reCAPTCHA Enterprise) – wird von Firebase für die KI verlangt
-  if(acKey&&B.includes('/12.')){try{const ac=await import(B+'firebase-app-check.js');ac.initializeAppCheck(app,{provider:new ac.ReCaptchaEnterpriseProvider(acKey),isTokenAutoRefreshEnabled:true})}catch(e){console.warn('App Check',e)}}
   let db;try{db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch(e){db=fs.getFirestore(app)}
-  const auth=au.getAuth(app);await au.signInAnonymously(auth);
+  // Schon angemeldet? Dann ohne Wartezeit aufs Netz weiter (Anmeldung liegt auf dem Gerät)
+  const auth=au.getAuth(app);if(auth.authStateReady)await auth.authStateReady();if(!auth.currentUser)await au.signInAnonymously(auth);
   const rows=s=>s.docs.map(d=>({id:d.id,...d.data()}));
   return{
     listen:(g,col,next,err)=>fs.onSnapshot(fs.collection(db,'groups',g,col),{includeMetadataChanges:true},s=>next(rows(s),s.metadata.fromCache),err),
     set:(g,col,id,data)=>fs.setDoc(fs.doc(db,'groups',g,col,id),data),
     del:(g,col,id)=>fs.deleteDoc(fs.doc(db,'groups',g,col,id)),
-    get:(g,col)=>fs.getDocs(fs.collection(db,'groups',g,col)).then(rows),
-    // Rezeptfoto mit Gemini (Firebase AI Logic) auslesen – gibt den Antworttext zurück
-    readImage:async(prompt,images)=>{
-      if(!B.includes('/12.'))throw new Error('ai-unavailable');
-      const A=await import(B+'firebase-ai.js');const ai=A.getAI(app,{backend:new A.GoogleAIBackend()});
-      let last;for(const m of AI_MODELS){try{const model=A.getGenerativeModel(ai,{model:m,generationConfig:{responseMimeType:'application/json',temperature:0.2}});
-        const r=await model.generateContent([prompt,...images.map(x=>({inlineData:{data:x.b64,mimeType:x.mime}}))]);return r.response.text()}catch(e){last=e;console.warn('KI',m,e);if(/app.?check|attestation|API_NOT|not been used|has not been enabled|\[40[13] /i.test(String(e&&e.message)))break}}
-      throw last;
-    }
+    get:(g,col)=>fs.getDocs(fs.collection(db,'groups',g,col)).then(rows)
   };
 }
 function openGroup(code){
@@ -169,7 +158,9 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=
 window.addEventListener('appinstalled',()=>{installEvt=null;schedule()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const had=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').then(r=>{setInterval(()=>r.update().catch(()=>{}),30*60*1000)}).catch(()=>{});
+  navigator.serviceWorker.register('sw.js').then(r=>{const up=()=>r.update().catch(()=>{});setInterval(up,30*60*1000);
+    // Beim Zurückkehren in die App kurz nach einer neuen Version schauen
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()})}).catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;hideToast();const t=document.createElement('div');t.className='toast';
     t.innerHTML='<span>Neue Version verfügbar</span><button type="button">Jetzt laden</button>';t.querySelector('button').onclick=()=>location.reload();document.body.appendChild(t)});
 }

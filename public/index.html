@@ -10,9 +10,16 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Binieck Family">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js" crossorigin>
+<link rel="preload" href="fonts/manrope-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-400.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-600.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/manrope-800.woff2) format('woff2')}
 /* VOICE: ruhig, handlich, wie ein guter Einkaufszettel am Kühlschrank
    IDEA: Notizblock mit Abreißzetteln – jede Liste ist ein Zettel
    PICTURE: die Liste selbst, jedes Produkt mit eigenem kleinen Bild
@@ -244,7 +251,7 @@ h1{font-size:clamp(24px,6.5vw,32px)}
 <div id="app"></div>
 <input type="file" id="file" accept="image/*" multiple hidden>
 <script src="version.js"></script>
-<script src="rezepte.js"></script>
+<script src="rezepte.js" defer></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

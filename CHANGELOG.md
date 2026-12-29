@@ -1,5 +1,8 @@
 # Versionen – Binieck Family
 
+## 1.15.1 – 29.12.2026
+- Neue Rezepte: Japanisches Reisbrot aus der Pfanne (Brot) und Japanischer Zitronenkuchen mit ganzen Zitronen (Kuchen)
+
 ## 1.15.0 – 22.12.2026
 - Schnellerer Start: App-Dateien und Firebase-Bausteine kommen aus dem Handyspeicher statt jedes Mal aus dem Netz
 - Schrift liegt jetzt in der App (kein Warten auf Google Fonts)

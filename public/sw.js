@@ -1,4 +1,4 @@
-// Version 1.15.1
+// Version 1.15.2
 importScripts('version.js');
 // Schnellstart: App-Dateien kommen sofort aus dem Speicher des Handys.
 // Neue Versionen lädt der Service Worker im Hintergrund – dann erscheint „Neue Version verfügbar“.

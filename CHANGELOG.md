@@ -1,5 +1,8 @@
 # Versionen – Binieck Family
 
+## 1.15.2 – 29.12.2026
+- Neue Rezepte: French Toast ohne Brot (Frühstück) und Schokokuchen aus Süßkartoffeln (Kuchen)
+
 ## 1.15.1 – 29.12.2026
 - Neue Rezepte: Japanisches Reisbrot aus der Pfanne (Brot) und Japanischer Zitronenkuchen mit ganzen Zitronen (Kuchen)
 

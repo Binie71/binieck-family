@@ -3,6 +3,12 @@
 // base = Portionen, für die die Mengen gelten. unit = Bezeichnung der Portion.
 self.RECIPES = [
 /* ---------- Frühstück ---------- */
+{id:'french-toast-ohne-brot',cat:'fruehstueck',title:'French Toast ohne Brot (Bananen-Ei-Pfannkuchen)',time:15,base:1,unit:'Portion',tcm:'neutral',
+ tcmNote:'Banane und Ei nähren; Zimt wärmt und macht das Frühstück bekömmlicher.',
+ hashi:'Ohne Brot, Mehl und Zucker – nur von der Banane gesüßt. Ei hält lange satt, Zimt hilft, den Blutzucker stabil zu halten. Milch laktosefrei oder Haferdrink nehmen.',
+ note:'Nach einem Video von Koch Juto.',
+ ing:[[1,'Stk','reife Banane'],[1,'Stk','Ei'],[1,'Prise','Zimt (eine gute Prise)',true],[2,'EL','Milch, laktosefrei (ein Schuss)'],[1,'TL','Butter, laktosefrei, für die Pfanne']],
+ steps:['Die Banane in einer Schüssel mit der Gabel fein zerdrücken.','Ei, Zimt und einen Schuss Milch dazugeben und alles gut verrühren.','Eine Pfanne mit Butter erhitzen und die Masse als dicke Scheibe hineingießen.','Etwa 3 Minuten pro Seite braten, bis sie goldbraun und fest wie Brot ist.','Mit Bananenscheiben und Beeren servieren.']},
 {id:'hirse-apfel',cat:'fruehstueck',title:'Hirse-Apfel-Porridge mit Zimt',time:20,base:4,unit:'Portionen',tcm:'wärmend',
  tcmNote:'Warmes, gekochtes Getreide am Morgen gilt in der TCM als stärkend für die „Mitte“ (Milz/Magen). Zimt und Ingwer wärmen.',
  hashi:'Paranüsse liefern Selen – schon 1 Nuss pro Person genügt.',
@@ -400,6 +406,12 @@ self.RECIPES = [
  note:'Aus dem Rezeptheft des Waffeleisens (Funktion CLASSIC), glutenfrei und laktosefrei angepasst.',
  ing:[[3,'Stk','Eier (Größe M)'],[420,'ml','Milch, laktosefrei'],[125,'g','Butter, laktosefrei, ungesalzen'],[1,'Stk','Vanilleschote (oder 1 TL Vanillearoma)'],[200,'g','Mehlmischung (glutenfrei)'],[1,'TL','Backpulver',true],[1,'Prise','Natron (1 Messerspitze)',true],[50,'g','Zucker',true]],
  steps:['Waffeleisen auf CLASSIC stellen, Bräunungsgrad wählen und vorheizen, bis das Display orange leuchtet und HEATING erlischt.','Butter schmelzen und in einer Schüssel mit Vanille und Eiern glatt schlagen, dann die Milch einrühren.','In einer großen Schüssel Mehl, Backpulver, Natron und Zucker mischen und eine Mulde formen.','Die Butter-Ei-Masse in die Mulde geben und vorsichtig zu einem glatten Teig verrühren.','In jedes Viertel ½ Messlöffel Teig geben, Waffeleisen schließen und backen, bis der Timer abgelaufen ist und es dreimal piept.','Waffeln herausnehmen und kurz abkühlen lassen. Mit dem restlichen Teig genauso weitermachen.']},
+{id:'suesskartoffel-schokokuchen',cat:'kuchen',title:'Schokokuchen aus Süßkartoffeln',time:110,base:1,unit:'Kastenform',tcm:'wärmend',
+ tcmNote:'Süßkartoffel stärkt in der TCM die Mitte (Milz/Magen) und wärmt sanft.',
+ hashi:'Ganz ohne Mehl, ohne Butter und ohne raffinierten Zucker – nur mit Mandelmehl und Ahornsirup. Kakao liefert Magnesium.',
+ note:'Nach einem Video von Koch Juto. 1 Tasse ≈ 250 ml.',
+ ing:[[2,'Stk','Süßkartoffeln'],[4,'Stk','Eier'],[200,'g','Mandelmehl (2 Tassen)'],[50,'g','Kakaopulver (½ Tasse)',true],[80,'ml','Ahornsirup (⅓ Tasse)',true],[1,'TL','Backpulver',true]],
+ steps:['Die ganzen Süßkartoffeln mit Schale etwa 40 Minuten in Wasser weich kochen.','Samt Schale in den Mixer geben und zu einer dicken, orangefarbenen Paste mixen.','Paste in eine Schüssel geben, Eier, Mandelmehl, Kakao, Ahornsirup und Backpulver dazugeben und glatt verrühren.','Ofen auf 175 °C vorheizen. Teig in eine mit Backpapier ausgelegte Kastenform füllen.','Etwa 50 Minuten backen (Stäbchenprobe) und etwas abkühlen lassen.']},
 {id:'zitronenkuchen-japan',cat:'kuchen',title:'Japanischer Zitronenkuchen mit ganzen Zitronen',time:120,base:1,unit:'Kastenform',tcm:'neutral',
  tcmNote:'Durch das Kochen verlieren die Zitronen ihre Bitterkeit und kühlen weniger; Honig gleicht aus.',
  hashi:'Ohne Weizen, ohne Butter und ohne weißen Zucker – nur mit Mandelmehl und Honig. Bio-Zitronen verwenden, weil die Schale mitkommt.',

@@ -79,10 +79,11 @@ async function firebaseApi(){
   };
 }
 function openGroup(code){
-  unsub.forEach(f=>{try{f()}catch(e){}});unsub=[];L.clear();T.clear();M.clear();OWN.clear();loaded=false;
+  unsub.forEach(f=>{try{f()}catch(e){}});unsub=[];
+  const same=loaded&&code&&code===group;if(!same){L.clear();T.clear();M.clear();OWN.clear();loaded=false}
   group=code;lsSet(GKEY,code);
   if(!code||!api){schedule();return}
-  setStatus('Wird geladen …');
+  setStatus(same?'Wird aktualisiert …':'Wird geladen …');
   let gl=false,gi=false,cacheL=true,cacheI=true;
   const tm=setTimeout(()=>{if(!loaded)setStatus('Keine Verbindung – wird weiter versucht …')},10000);
   const upd=()=>{if(gl&&gi){if(!loaded){loaded=true;clearTimeout(tm)}setStatus(cacheL||cacheI?'Offline – Änderungen werden später abgeglichen':'Live – für alle gleich')}schedule()};
@@ -92,10 +93,21 @@ function openGroup(code){
   unsub.push(api.listen(code,'recipes',r=>{OWN.clear();r.forEach(x=>{const n=normRecipe(x);if(n)OWN.set(n.id,n)});schedule()},()=>{}));
   unsub.push(api.listen(code,'meals',r=>{M.clear();r.forEach(x=>M.set(x.id,{text:String(x.text||''),cook:PNAMES.includes(x.cook)?x.cook:''}));schedule()},()=>{}));
 }
+/* ---------- Sofortstart: letzter Stand liegt auf dem Gerät und erscheint sofort ---------- */
+const SKEY='bf-schnellstart';let snapT=0,apiReady,apiP=new Promise(r=>apiReady=r);
+function saveSnap(){clearTimeout(snapT);snapT=setTimeout(()=>{if(!group||!loaded)return;
+  const strip=i=>({...i,photos:i.photos.filter(u=>String(u).length<1500)});
+  const d={g:group,t:Date.now(),L:[...L.values()],T:[...T.values()].map(strip),M:[...M.entries()],O:[...OWN.values()]};
+  try{localStorage.setItem(SKEY,JSON.stringify(d))}catch(e){try{d.T=d.T.map(i=>({...i,photos:[]}));localStorage.setItem(SKEY,JSON.stringify(d))}catch(e2){}}},400)}
+function loadSnap(){try{const d=JSON.parse(localStorage.getItem(SKEY)||'null');const g=normCode(lsGet(GKEY));if(!d||!g||d.g!==g)return false;
+  group=g;d.L.forEach(x=>L.set(x.id,normList(x)));d.T.forEach(x=>T.set(x.id,normItem(x)));
+  d.M.forEach(([k,v])=>M.set(k,{text:String(v.text||''),cook:PNAMES.includes(v.cook)?v.cook:''}));(d.O||[]).forEach(x=>{const n=normRecipe(x);if(n)OWN.set(n.id,n)});
+  loaded=true;status='Wird aktualisiert …';return true}catch(e){return false}}
 const chains={};
 function write(key,fn){
-  schedule();if(!api||!group)return Promise.resolve();
-  const p=(chains[key]||Promise.resolve()).then(fn).catch(e=>{
+  schedule();if(!group)return Promise.resolve();
+  // Noch nicht verbunden? Dann wartet die Änderung kurz und wird danach gespeichert.
+  const p=(chains[key]||apiP).then(()=>{if(!api)throw new Error('offline');return fn()}).catch(e=>{
     if(e&&e.code==='permission-denied')toast('Kein Zugriff – Sicherheitsregeln prüfen');
     else if(e&&e.code==='resource-exhausted')toast('Tageslimit von Firebase erreicht – morgen geht es weiter');
     else if(e&&/size|exceeds/i.test(e.message||''))toast('Zu viele Fotos an diesem Punkt');
@@ -146,12 +158,13 @@ function showInvite(fresh){
 
 async function boot(){
   try{api=await firebaseApi()}catch(e){apiErr=e&&e.message==='config'?'config':'net';console.error(e)}
+  apiReady(api);
   let c=normCode(lsGet(GKEY));
   const q=new URLSearchParams(location.search).get('code');
   if(q){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
     const n=normCode(q);if(api&&n&&n!==c){if(!c){openGroup(n);return}
       openGroup(c);confirmBox('Andere Gruppe beitreten?',`Der Link gehört zur Gruppe ${fmtCode(n)}. Wechseln? Deine bisherige Gruppe kannst du später mit ihrem Code wieder öffnen.`,'Wechseln',()=>openGroup(n));return}}
-  if(!api){schedule();return}
+  if(!api){if(loaded)setStatus('Offline – letzter gespeicherter Stand');schedule();return}
   openGroup(c);
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;schedule()});
@@ -168,7 +181,7 @@ const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!matchMedia('(display
 
 /* ---------- Anzeige ---------- */
 let rq=0,deferred=false;
-function schedule(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
+function schedule(){if(group&&loaded)saveSnap();if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
 const lists=()=>[...L.values()].sort((a,b)=>a.created-b.created);
 const itemsOf=id=>[...T.values()].filter(i=>i.list===id).sort((a,b)=>b.created-a.created);
 const cur=()=>L.get(location.hash.slice(1));
@@ -181,7 +194,7 @@ function render(){
   const nt=$('#newtxt'),keep=nt&&{v:nt.value,f:a===nt};const rq0=$('#recq'),rkeep=rq0&&{f:a===rq0,p:rq0.selectionStart};
   const l=cur();
   if(location.hash.length>1&&!l&&!isMeals()&&!isRecipes()&&loaded){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-  $('#app').innerHTML=!group||!api?setupView():l?listView(l):isMeals()?mealView():isRecipes()?recipeView():homeView();
+  $('#app').innerHTML=!group||(!api&&!loaded)?setupView():l?listView(l):isMeals()?mealView():isRecipes()?recipeView():homeView();
   const t=$('#newtxt');if(t&&keep){t.value=keep.v;if(keep.f)t.focus()}
   if(t&&window._keepFocus){t.focus();window._keepFocus=false}
   {const r=$('#recq');if(r&&rkeep&&rkeep.f){r.focus();try{r.setSelectionRange(rkeep.p,rkeep.p)}catch(e){}}}
@@ -532,5 +545,5 @@ const swEnd=()=>{if(!sw)return;const {row,dx,on}=sw;sw=null;if(!on)return;swiped
   row.classList.remove('arm');if(dx<-90){row.style.setProperty('--sx','-110%');setTimeout(()=>removeItem(row.dataset.id),180)}else{row.classList.remove('swiping');row.style.removeProperty('--sx')}};
 document.addEventListener('pointerup',swEnd);document.addEventListener('pointercancel',swEnd);
 window.addEventListener('hashchange',()=>{pending=[];showDone=false;closeModal();render()});
-render();boot();
+loadSnap();render();boot();
 }

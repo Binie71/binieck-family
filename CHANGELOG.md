@@ -1,5 +1,10 @@
 # Versionen – Binieck Family
 
+## 1.16.0 – 31.12.2026
+- Sofortstart: Die App zeigt beim Öffnen sofort den letzten Stand (Listen, Essensplan, eigene Rezepte) und gleicht im Hintergrund mit den anderen ab – kein Warten mehr auf die Verbindung
+- Änderungen, die man direkt nach dem Öffnen macht, warten kurz und werden gespeichert, sobald die Verbindung steht
+- Ohne Internet: letzter gespeicherter Stand wird angezeigt
+
 ## 1.15.2 – 29.12.2026
 - Neue Rezepte: French Toast ohne Brot (Frühstück) und Schokokuchen aus Süßkartoffeln (Kuchen)
 
